@@ -2,6 +2,10 @@
 
 Short-horizon return forecasts for Binance crypto perpetuals. This directory is the self-contained submission repository; submit its contents, not the surrounding research project.
 
+You can read the full problem statement in Short_Term_Perpetual_Predictions_EN.pdf
+
+Final presentation of this project you can see in hft_research_progress.pdf
+
 ## Install
 
 Python 3.11 is required. Install [uv](https://docs.astral.sh/uv/), then run:
