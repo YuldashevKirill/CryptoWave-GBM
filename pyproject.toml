@@ -1,0 +1,15 @@
+[project]
+name = "cryptowave-gbm"
+version = "1.0.0"
+description = "CryptoWave-GBM v1: causal short-horizon crypto perpetual forecasts"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "numpy==2.4.6",
+  "pandas==2.3.0",
+  "pyarrow==25.0.1",
+  "lightgbm==4.6.0",
+  "scipy==1.15.3",
+]
+
+[tool.uv]
+package = false

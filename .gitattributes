@@ -1,0 +1,2 @@
+# Preserve exact artifact bytes and SHA256 checks across platforms.
+* -text
