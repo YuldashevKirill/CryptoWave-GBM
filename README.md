@@ -25,30 +25,10 @@ python predict.py --data-dir <DIR> --date <YYYY-MM-DD> --out <PATH>.parquet
 ```
 
 Optional: `--threads 4` (default: 4). Run separately for each UTC day. No state persists across invocations and no network access is needed for inference.
-
-The input directory must use the assignment layout:
-
-```text
-<DIR>/
-  meta/instruments.parquet
-  meta/daily.parquet
-  book/<instrument>/<date>.parquet
-  bbo/<instrument>/<date>.parquet
-  trades/<instrument>/<date>.parquet
-  stable/<date>.parquet
-```
-
 Supply the requested day and the preceding day for warmup. No targets, training data, research feature caches, project-specific paths or external market data are required. Metadata includes the provided instrument-day bucket geometry.
 
 Output is a zstd-compressed Parquet with exactly 691,200 rows: 172,800 timestamps per instrument, on the full 500 ms UTC grid. Columns:
 
-| Column | Type |
-| --- | --- |
-| ts | int64 UTC milliseconds |
-| instrument | string |
-| pred_500ms | float32 |
-| pred_2s | float32 |
-| pred_8s | float32 |
 
 Instruments: BTCUSDT_PERP, ETHUSDT_PERP, SOLUSDT_PERP, 1000PEPEUSDT_PERP. Missing own-book rows receive zero predictions. A completely unavailable requested day produces a zero-filled full grid.
 
