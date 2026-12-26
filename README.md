@@ -60,7 +60,7 @@ Features include odd OI powers, multi-scale order/trade-flow and book signals, p
 
 E16 reused the per-task tree counts selected for E12 on three chronological inner folds. Training used nested hourly samples and streamed daily batches into LightGBM. The target is the assignment's log mid-price return over 500 ms / 2 s / 8 s, starting 10 ms after the prediction timestamp. Training used a target scale of 10,000; inference reverses this scale.
 
-Recorded secondary-validation Score: **0.23609396161512264**, on 2026-07-15 through 2026-09-14, using the mean daily Pearson averaged across all 12 tasks. This is a research validation result, not an unseen-test result. Secondary validation was inspected in earlier experiments.
+Recorded secondary-validation Score: **0.2361**, on 2026-07-15 through 2026-09-14, using the mean daily Pearson averaged across all 12 tasks. This is a research validation result, not an unseen-test result. Secondary validation was inspected in earlier experiments.
 
 ## Causality
 
