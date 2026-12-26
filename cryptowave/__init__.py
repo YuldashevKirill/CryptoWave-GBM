@@ -1,1 +1,1 @@
-"""CryptoWave-GBM v1 inference-only package."""
+"""CryptoWave-GBM v2 inference-only package."""

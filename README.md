@@ -1,4 +1,4 @@
-# CryptoWave-GBM v1
+# CryptoWave-GBM v2
 
 Short-horizon return forecasts for Binance crypto perpetuals. This directory is the self-contained submission repository; submit its contents, not the surrounding research project.
 
@@ -54,13 +54,13 @@ Instruments: BTCUSDT_PERP, ETHUSDT_PERP, SOLUSDT_PERP, 1000PEPEUSDT_PERP. Missin
 
 ## Approach
 
-Twelve independent LightGBM regression models, one per instrument/horizon. Trained on 8,000 sampled rows per instrument/day over 2025-09-15 through 2026-07-14. The exported models are the unchanged E12 LightGBM 8k noE3 baseline.
+Twelve independent LightGBM regression models, one per instrument/horizon. Trained on 16,000 sampled rows per instrument/day over 2025-09-15 through 2026-07-14. The exported models are the frozen E16 LightGBM models trained without E3.
 
 Features include odd OI powers, multi-scale order/trade-flow and book signals, peer perpetual and alternative-market signals, depth geometry, volatility interactions, and causal undecimated Haar wavelet features. The E3 piecewise-feature block is excluded. Each model retains 267–297 input columns. Missing-value handling, normalizations, reference volumes and wavelet clipping parameters are frozen from training.
 
-Tree counts were selected using three chronological inner folds. The target is the assignment's log mid-price return over 500 ms / 2 s / 8 s, starting 10 ms after the prediction timestamp. Training used a target scale of 10,000; inference reverses this scale.
+E16 reused the per-task tree counts selected for E12 on three chronological inner folds. Training used nested hourly samples and streamed daily batches into LightGBM. The target is the assignment's log mid-price return over 500 ms / 2 s / 8 s, starting 10 ms after the prediction timestamp. Training used a target scale of 10,000; inference reverses this scale.
 
-Recorded secondary-validation Score: **0.2345117362120801**, on 2026-07-15 through 2026-09-14, using the mean daily Pearson averaged across all 12 tasks. This is a research validation result, not an unseen-test result. Secondary validation was inspected in earlier experiments.
+Recorded secondary-validation Score: **0.23609396161512264**, on 2026-07-15 through 2026-09-14, using the mean daily Pearson averaged across all 12 tasks. This is a research validation result, not an unseen-test result. Secondary validation was inspected in earlier experiments.
 
 ## Causality
 

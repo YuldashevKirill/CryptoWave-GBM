@@ -1,7 +1,7 @@
 [project]
 name = "cryptowave-gbm"
-version = "1.0.0"
-description = "CryptoWave-GBM v1: causal short-horizon crypto perpetual forecasts"
+version = "2.0.0"
+description = "CryptoWave-GBM v2: causal short-horizon crypto perpetual forecasts"
 requires-python = ">=3.11,<3.12"
 dependencies = [
   "numpy==2.4.6",

@@ -1,4 +1,4 @@
-"""Required CMF submission interface for CryptoWave-GBM v1."""
+"""Required CMF submission interface for CryptoWave-GBM v2."""
 import os
 for name in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:
     os.environ.setdefault(name,'4')
@@ -12,7 +12,7 @@ from cryptowave.inference import predict_day
 from cryptowave.constants import TARGETS
 
 def main():
-    parser=argparse.ArgumentParser(description='CryptoWave-GBM v1: causal crypto perpetual forecasts')
+    parser=argparse.ArgumentParser(description='CryptoWave-GBM v2: causal crypto perpetual forecasts')
     parser.add_argument('--data-dir',required=True,type=Path)
     parser.add_argument('--date',required=True)
     parser.add_argument('--out',required=True,type=Path)
